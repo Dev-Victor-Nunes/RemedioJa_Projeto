@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <title>Painel de Admin - Remédio Já!</title>
+
+    <style>
+        body { background-color: #f5f7fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        .navbar-custom {
+            background: #1e70e9; 
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand-custom {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-layout { margin-top: 2rem; }
+
+        .sidebar-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            height: 100%;
+        }
+        .sidebar-title {
+            font-weight: 700;
+            color: #1e70e9;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e1e4e8;
+        }
+        
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border: 1px solid #e1e4e8;
+            background: white;
+            color: #555;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-align: left;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .nav-btn i { margin-right: 10px; font-size: 1.1rem; }
+        
+        .nav-btn.active, .nav-btn:hover {
+            background-color: #1e70e9;
+            color: white;
+            border-color: #1e70e9;
+            box-shadow: 0 4px 10px rgba(30, 112, 233, 0.2);
+        }
+        
+        .nav-btn-danger:hover, .nav-btn-danger.active {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            min-height: 500px;
+        }
+
+        .search-container {
+            background: #fff;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #e1e4e8;
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            /* Pequeno ajuste para destacar dentro do card branco */
+            background-color: #f8f9fa; 
+        }
+        .search-input {
+            border: none;
+            flex: 1;
+            padding: 10px;
+            font-size: 1.1rem;
+            outline: none;
+            background: transparent;
+        }
+        .search-btn {
+            background-color: #1e70e9;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .search-btn:hover { background-color: #155bc2; }
+
+        .table-custom thead {
+            background-color: #1e70e9;
+            color: white;
+        }
+        .table-custom th {
+            background-color: #1e70e9;
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            border: none;
+        }
+        .table-custom td { padding: 15px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+        
+        .user-profile-mini {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn-menu-transparent {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        .btn-menu-transparent:hover { background: rgba(255, 255, 255, 0.3); color: white; }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar-custom d-flex justify-content-between align-items-center">
+        <div class="navbar-brand-custom">
+            <i class="bi bi-heart-pulse-fill"></i>
+            <div>
+                <span>Remédio Já! - ADM</span><br>
+                <small style="font-size: 0.8rem; font-weight: 400; opacity: 0.9;">Sistema de Administração</small>
+            </div>
+        </div>
+        <button class="btn btn-menu-transparent" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasAdmin">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+    </nav>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasAdmin">
+        <div class="offcanvas-header bg-primary text-white">
+            <h5 class="offcanvas-title"><i class="bi bi-grid-fill me-2"></i>Menu Admin</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-dark" href="#" data-bs-toggle="modal" data-bs-target="#sobreModal">
+                        <i class="bi bi-info-circle me-2 text-primary"></i> Sobre o Sistema
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="#" data-bs-toggle="modal" data-bs-target="#contatoModal">
+                        <i class="bi bi-envelope me-2 text-primary"></i> Suporte Técnico
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container-fluid main-layout">
+        <div class="row g-4">
+            
+            <div class="col-md-3 col-lg-2">
+                <div class="sidebar-card d-flex flex-column">
+                    <div class="sidebar-title">Operações CRUD</div>
+                    
+                    <a class="nav-btn active" data-target="page-consultar">
+                        <i class="bi bi-search"></i> Consulta Medicamento
+                    </a>
+                    <a class="nav-btn" data-target="page-adicionar">
+                        <i class="bi bi-plus-circle"></i> Adicionar Medicamento
+                    </a>
+                    <a class="nav-btn" data-target="page-atualizar">
+                        <i class="bi bi-pencil-square"></i> Atualizar Medicamento
+                    </a>
+                    <a class="nav-btn nav-btn-danger" data-target="page-remover">
+                        <i class="bi bi-trash"></i> Remover Medicamento
+                    </a>
+
+                    <div class="user-profile-mini">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-person-circle fs-4 me-2 text-primary"></i>
+                            <div style="line-height: 1.2;">
+                                <strong class="user-name d-block" style="font-size: 0.9rem;">Carregando...</strong>
+                                <small class="user-email text-muted" style="font-size: 0.75rem;">...</small>
+                            </div>
+                        </div>
+                        <button id="btn-logout" class="btn btn-sm btn-outline-danger w-100">Sair</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-9 col-lg-10">
+                
+                <div class="content-card">
+                    
+                    <div id="page-consultar" class="page-content">
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                            <h4 class="text-primary fw-bold">Consultar Medicamento (GET)</h4>
+                            <button class="btn btn-primary" onclick="location.reload()">
+                                <i class="bi bi-arrow-clockwise"></i> Recarregar
+                            </button>
+                        </div>
+
+                        <div class="search-container mb-4">
+                            <input type="text" class="search-input" id="search-input-admin" placeholder="Digite o nome do remédio...">
+                            <button class="search-btn" id="btn-search-admin"><i class="bi bi-search"></i> Buscar</button>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-custom table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nome</th>
+                                        <th>Tarja</th>
+                                        <th>Quantidade</th>
+                                        <th>Disponibilidade</th>
+                                        <th>Centro Médico</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body-admin">
+                                    <tr><td colspan="7" class="text-center p-4">Carregando dados...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="page-adicionar" class="page-content" style="display: none;">
+                        <h4 class="text-primary fw-bold mb-4 border-bottom pb-2">Adicionar Novo Medicamento</h4>
+                        <div id="msg-adicionar"></div>
+                        <form id="form-adicionar" class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nome</label>
+                                <input type="text" class="form-control form-control-lg" name="medicamento_nome" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Tarja</label>
+                                <input type="text" class="form-control form-control-lg" name="tarja">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Quantidade</label>
+                                <input type="number" class="form-control form-control-lg" name="quantidade">
+                            </div>
+                            <div class="col-md-12"><hr></div>
+                            <input type="hidden" name="centro_id" value="1">
+                            <div class="col-md-6">
+                                <label class="form-label">Centro Médico</label>
+                                <input type="text" class="form-control" name="centro_nome" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Endereço</label>
+                                <input type="text" class="form-control" name="endereco" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Cidade</label>
+                                <input type="text" class="form-control" name="cidade_nome" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">UF</label>
+                                <input type="text" class="form-control" name="uf" style="text-transform:uppercase;" maxlength="2" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Telefone</label>
+                                <input type="text" class="form-control" name="telefone" required>
+                            </div>
+                            <div class="col-12 mt-4 text-end">
+                                <button type="submit" class="btn btn-lg btn-success px-5">Salvar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="page-atualizar" class="page-content" style="display: none;">
+                        <h4 class="text-primary fw-bold mb-4 border-bottom pb-2">Atualizar Medicamento</h4>
+                        <div id="msg-atualizar"></div>
+                        <form id="form-atualizar" class="row g-3">
+                            <div class="col-12 bg-light p-3 rounded mb-3">
+                                <label class="fw-bold">Passo 1: Buscar pelo ID</label>
+                                <div class="input-group mt-2">
+                                    <input type="text" class="form-control" name="medicamento_id" id="update-id-field" placeholder="ID do medicamento">
+                                    <button class="btn btn-primary" type="button" id="btn-load-manual">Carregar Dados</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12"><h6 class="text-muted border-bottom pb-2 mt-2">Dados do Medicamento</h6></div>
+                            <div class="col-md-6"><label class="form-label">Nome</label><input type="text" class="form-control" name="medicamento_nome" id="update-nome-field"></div>
+                            <div class="col-md-3"><label class="form-label">Tarja</label><input type="text" class="form-control" name="tarja" id="update-tarja-field"></div>
+                            <div class="col-md-3"><label class="form-label">Qtd</label><input type="number" class="form-control" name="quantidade" id="update-qtd-field"></div>
+                            <div class="col-md-12"><label class="form-label">Disp.</label><select class="form-select" name="disponibilidade" id="update-disp-field"><option value="1">Sim</option><option value="0">Não</option></select></div>
+                            
+                            <div class="col-12 mt-4"><h6 class="text-primary border-bottom pb-2">Dados do Centro Médico</h6></div>
+                            
+                            <input type="hidden" name="centro_id" id="update-centro-id-field">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Nome do Centro</label>
+                                <input type="text" class="form-control" name="centro_nome" id="update-centro-nome-field">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Endereço</label>
+                                <input type="text" class="form-control" name="endereco" id="update-endereco-field">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Cidade</label>
+                                <input type="text" class="form-control" name="cidade_nome" id="update-cidade-field">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">UF</label>
+                                <input type="text" class="form-control" name="uf" id="update-uf-field" style="text-transform:uppercase;" maxlength="2">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Telefone</label>
+                                <input type="text" class="form-control" name="telefone" id="update-telefone-field">
+                            </div>
+
+                            <div class="col-12 mt-4 text-end">
+                                <button type="submit" class="btn btn-warning text-white px-5">Atualizar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="page-remover" class="page-content" style="display: none;">
+                        <h4 class="text-danger fw-bold mb-4 border-bottom pb-2">Remover Medicamento</h4>
+                        <div id="msg-remover"></div>
+                        <form id="form-remover" class="text-center p-5 border border-danger border-opacity-25 rounded bg-light">
+                            <i class="bi bi-exclamation-triangle-fill text-danger fs-1 mb-3"></i>
+                            <h5>Zona de Perigo</h5>
+                            <p>Digite o ID do medicamento para excluir permanentemente.</p>
+                            <div class="d-flex justify-content-center gap-2 mt-4">
+                                <input type="text" class="form-control form-control-lg" id="delete-id-field" placeholder="ID" style="max-width: 150px;">
+                                <button type="submit" class="btn btn-danger btn-lg">EXCLUIR</button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="sobreModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📋 Sobre o Sistema</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Remédio Já! - Painel Administrativo</strong></p>
+                    <p>Este sistema permite o gerenciamento completo do estoque de medicamentos.</p>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="contatoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📞 Suporte Técnico</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Email:</strong> suporte@remedioja.admin.com</p>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // SEGURANÇA
+            const storedUser = localStorage.getItem('adminUser');
+            if (!storedUser) { alert("Faça login."); window.location.href = 'AcessAdm.html'; return; }
+            const user = JSON.parse(storedUser);
+            $('.user-name').text(user.nome);
+            $('.user-email').text(user.email);
+            $('#btn-logout').click(function(e) { e.preventDefault(); localStorage.removeItem('adminUser'); window.location.href = 'AcessAdm.html'; });
+
+            // NAV
+            const $pages = $('.page-content');
+            const $navBtns = $('.nav-btn');
+            $pages.hide();
+            $('#page-consultar').show(); 
+
+            $navBtns.on('click', function(e) {
+                const target = $(this).data('target');
+                if(!target) return;
+                $pages.hide();
+                $('#' + target).fadeIn(200);
+                $navBtns.removeClass('active');
+                $(this).addClass('active');
+            });
+
+            const API_URL = 'http://localhost/MedicinesRequestApi/ApiMedServices/index.php?url=apiMed/medicamentos/';
+            let allMedicines = [];
+
+            function parseApiResponse(responseString) {
+                try {
+                    if (typeof responseString === 'object') return responseString;
+                    const start = responseString.indexOf('{');
+                    return start > -1 ? JSON.parse(responseString.substring(start)) : null;
+                } catch (e) { return null; }
+            }
+
+            function showAlert(elementId, type, message) {
+                const color = type === 'success' ? 'success' : 'danger';
+                $(elementId).html(`<div class="alert alert-${color} alert-dismissible fade show">${message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>`);
+            }
+
+            function renderTable(data) {
+                const tbody = $('#table-body-admin');
+                tbody.empty();
+                $.each(data, function(i, med) {
+                    const isDisp = (med.disponibilidade === 'Disponível' || med.disponibilidade == 1);
+                    const badge = isDisp ? '<span class="badge bg-success">Disponível</span>' : '<span class="badge bg-danger">Indisponível</span>';
+                    tbody.append(`<tr>
+                        <td class="fw-bold text-muted">#${med.medicamento_id}</td>
+                        <td class="fw-bold">${med.medicamento_nome}</td>
+                        <td>${med.tarja || '-'}</td>
+                        <td>${med.quantidade}</td>
+                        <td>${badge}</td>
+                        <td>${med.centro_nome || 'N/A'}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary btn-edit" 
+                                data-id="${med.medicamento_id}" data-nome="${med.medicamento_nome}" data-tarja="${med.tarja || ''}" 
+                                data-qtd="${med.quantidade}" data-disp="${med.disponibilidade}" data-centro-id="${med.centro_id || ''}" 
+                                data-centro-nome="${med.centro_nome || ''}" data-endereco="${med.endereco || ''}" data-cidade="${med.cidade_nome || ''}" 
+                                data-uf="${med.uf || ''}" data-telefone="${med.telefone || ''}">
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+                        </td>
+                    </tr>`);
+                });
+            }
+
+            function loadMedicines() {
+                $.ajax({
+                    url: API_URL, method: 'GET', dataType: 'text', 
+                    success: function(raw) {
+                        const data = parseApiResponse(raw);
+                        if (data && data.dados) { allMedicines = data.dados; renderTable(allMedicines); }
+                        else { $('#table-body-admin').html('<tr><td colspan="7" class="text-center">Vazio.</td></tr>'); }
+                    },
+                    error: function() { $('#table-body-admin').html('<tr><td colspan="7" class="text-center text-danger">Erro de conexão.</td></tr>'); }
+                });
+            }
+
+            $('#btn-search-admin').click(function() {
+                const term = $('#search-input-admin').val().toLowerCase();
+                renderTable(allMedicines.filter(m => m.medicamento_nome.toLowerCase().includes(term)));
+            });
+
+            $(document).on('click', '.btn-edit', function() {
+                const btn = $(this);
+                $('[data-target="page-atualizar"]').trigger('click');
+                $('#update-id-field').val(btn.data('id'));
+                $('#update-nome-field').val(btn.data('nome'));
+                $('#update-tarja-field').val(btn.data('tarja'));
+                $('#update-qtd-field').val(btn.data('qtd'));
+                $('#update-centro-id-field').val(btn.data('centro-id'));
+                $('#update-centro-nome-field').val(btn.data('centro-nome'));
+                $('#update-endereco-field').val(btn.data('endereco'));
+                $('#update-cidade-field').val(btn.data('cidade'));
+                $('#update-uf-field').val(btn.data('uf'));
+                $('#update-telefone-field').val(btn.data('telefone'));
+            });
+
+            $('#btn-load-manual').click(function() {
+                const id = $('#update-id-field').val();
+                if(!id) return alert("Digite um ID");
+                $.ajax({
+                    url: API_URL + id, method: 'GET', dataType: 'text',
+                    success: function(raw) {
+                        const r = parseApiResponse(raw);
+                        const m = (r && r.dados) ? (Array.isArray(r.dados) ? r.dados[0] : r.dados) : null;
+                        if(m) {
+                            $('#update-nome-field').val(m.medicamento_nome);
+                            $('#update-tarja-field').val(m.tarja);
+                            $('#update-qtd-field').val(m.quantidade);
+                            $('#update-centro-id-field').val(m.centro_id);
+                            $('#update-centro-nome-field').val(m.centro_nome);
+                            $('#update-endereco-field').val(m.endereco);
+                            $('#update-cidade-field').val(m.cidade_nome);
+                            $('#update-uf-field').val(m.uf);
+                            $('#update-telefone-field').val(m.telefone);
+                            alert("Dados carregados!");
+                        } else { alert("Não encontrado."); }
+                    }
+                });
+            });
+
+            $('#form-adicionar').on('submit', function(e) {
+                e.preventDefault();
+                const formData = {};
+                $(this).serializeArray().forEach(item => formData[item.name] = item.value);
+                $.ajax({
+                    url: API_URL, method: 'POST', contentType: 'application/json', data: JSON.stringify(formData), dataType: 'text',
+                    success: function(raw) {
+                        const res = parseApiResponse(raw);
+                        if (res && (res.status === true || res.mensagem)) {
+                            showAlert('#msg-adicionar', 'success', 'Sucesso!'); loadMedicines(); $('#form-adicionar')[0].reset();
+                        } else { showAlert('#msg-adicionar', 'error', 'Erro.'); }
+                    }
+                });
+            });
+
+            $('#form-atualizar').on('submit', function(e) {
+                e.preventDefault();
+                const rawData = {};
+                $(this).serializeArray().forEach(item => rawData[item.name] = item.value);
+                const finalData = {
+                    medicamento_nome: rawData.medicamento_nome,
+                    tarja: rawData.tarja,
+                    quantidade: rawData.quantidade,
+                    disponibilidade: rawData.disponibilidade,
+                    centro_nome: rawData.centro_nome,
+                    cidade_nome: rawData.cidade_nome,
+                    cidade_uf: rawData.uf,
+                    centro_endereco: rawData.endereco,
+                    centro_telefone: rawData.telefone
+                };
+
+                $.ajax({
+                    url: API_URL + rawData.medicamento_id, method: 'PUT', contentType: 'application/json', data: JSON.stringify(finalData), dataType: 'text',
+                    success: function(raw) {
+                        const res = parseApiResponse(raw);
+                        if (res && (res.status === true || res.mensagem)) { showAlert('#msg-atualizar', 'success', 'Atualizado!'); loadMedicines(); }
+                        else { showAlert('#msg-atualizar', 'error', 'Erro.'); }
+                    }
+                });
+            });
+
+            $('#form-remover').on('submit', function(e) {
+                e.preventDefault();
+                $.ajax({
+                    url: API_URL + $('#delete-id-field').val(), method: 'DELETE', dataType: 'text',
+                    success: function(raw) {
+                        const res = parseApiResponse(raw);
+                        if (res && (res.status === true || res.mensagem)) {
+                            showAlert('#msg-remover', 'success', 'Deletado.'); loadMedicines();
+                        } else { showAlert('#msg-remover', 'error', 'Erro.'); }
+                    }
+                });
+            });
+
+            loadMedicines();
+        });
+    </script>
+</body>
+</html>

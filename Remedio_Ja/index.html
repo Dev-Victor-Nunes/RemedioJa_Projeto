@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <title>Remédio Já!</title>
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        /* --- Header Azul (Degradê) --- */
+        .main-header {
+            background: linear-gradient(90deg, #1e70e9 0%, #0d6efd 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-icon {
+            font-size: 2.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            backdrop-filter: blur(5px);
+        }
+
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 8px;
+            padding: 8px 12px;
+            transition: 0.3s;
+        }
+        .menu-btn:hover { background: rgba(255, 255, 255, 0.3); }
+
+        /* --- Área de Busca (Card Flutuante) --- */
+        .search-section {
+            max-width: 900px;
+            margin: -30px auto 30px auto; /* Sobe um pouco sobre o header se quiser, ou margem normal */
+            margin-top: 2rem;
+            padding: 0 1rem;
+        }
+
+        .search-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .search-input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .form-control-custom {
+            flex: 1;
+            border: 2px solid #e1e4e8;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .form-control-custom:focus {
+            border-color: #1e70e9;
+            box-shadow: 0 0 0 4px rgba(30, 112, 233, 0.1);
+            outline: none;
+        }
+
+        .btn-custom {
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- Tabela de Resultados --- */
+        .results-section {
+            max-width: 1200px;
+            margin: 0 auto 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .results-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+
+        .table-custom {
+            margin-bottom: 0;
+            width: 100%;
+        }
+
+        .table-custom thead th {
+            background-color: #f8f9fa;
+            color: #555;
+            font-weight: 700;
+            padding: 1.2rem 1rem;
+            border-bottom: 2px solid #eee;
+            border-top: none;
+        }
+
+        .table-custom tbody td {
+            padding: 1.2rem 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #f0f0f0;
+            color: #444;
+        }
+
+        .table-custom tbody tr:hover {
+            background-color: #f8fbff;
+        }
+
+        /* Status Badges */
+        .status-ok { color: #198754; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+        .status-no { color: #dc3545; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; text-align: center; gap: 15px; }
+            .brand-area { flex-direction: column; }
+            .search-input-group { flex-direction: column; }
+            .btn-custom { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="brand-area">
+                <div class="brand-icon">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                </div>
+                <div>
+                    <h3 class="m-0 fw-bold">Remédio Já!</h3>
+                    <small style="opacity: 0.9;">Encontre seus medicamentos rapidamente</small>
+                </div>
+            </div>
+            
+            <button class="menu-btn btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
+        <div class="offcanvas-header bg-primary text-white">
+            <h5 class="offcanvas-title"><i class="bi bi-grid-fill me-2"></i>Menu</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-dark" href="#" data-bs-toggle="modal" data-bs-target="#sobreModal">
+                        <i class="bi bi-info-circle me-2 text-primary"></i> Sobre o Projeto
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="#" data-bs-toggle="modal" data-bs-target="#contatoModal">
+                        <i class="bi bi-envelope me-2 text-primary"></i> Contato
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="search-section">
+        <div class="search-card">
+            <h5 class="text-muted mb-3 fw-normal">Digite o nome do remédio...</h5>
+            <div class="search-input-group">
+                <input type="text" class="form-control-custom" id="medicamento-search-input" placeholder="Ex: Paracetamol, Dipirona, Amoxicilina...">
+                <button class="btn btn-primary btn-custom" type="button" id="button-addon2">
+                    <i class="bi bi-search"></i> Buscar
+                </button>
+                <button class="btn btn-primary btn-custom" type="button" id="btn-atualizar">
+                    <i class="bi bi-arrow-clockwise"></i> Atualizar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="results-section">
+        <div class="results-card">
+            <div class="table-responsive">
+                <table class="table table-custom align-middle">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Tarja</th>
+                            <th>Qtd</th>
+                            <th>Disponibilidade</th>
+                            <th>Centro Médico</th>
+                            <th>Endereço</th>
+                            <th>Cidade</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-resultados-body">
+                        <tr>
+                            <td colspan="8" class="text-center p-5 text-muted">Carregando dados...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="detalhesMedicamentoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-capsule-pill me-2"></i>Detalhes do Medicamento</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-12 text-center pb-3 border-bottom mb-3">
+                            <h3 class="text-primary fw-bold" id="modal-nome">Nome do Remédio</h3>
+                            <span class="badge bg-secondary rounded-pill" id="modal-tarja">Tarja</span>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="text-muted small">Centro Médico</label>
+                            <div class="fw-bold" id="modal-centro-medico">...</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small">Telefone</label>
+                            <div class="fw-bold" id="modal-telefone">...</div>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="text-muted small">Endereço</label>
+                            <div class="fw-bold"><i class="bi bi-geo-alt-fill text-danger me-1"></i> <span id="modal-endereco">...</span></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small">Cidade/UF</label>
+                            <div class="fw-bold"><span id="modal-cidade">...</span> - <span id="modal-uf">...</span></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small">Estoque Atual</label>
+                            <div class="fs-5 fw-bold text-dark" id="modal-quantidade">0</div>
+                        </div>
+                        <div class="col-12 mt-3 pt-3 border-top">
+                            <div id="modal-disponibilidade"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="sobreModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📋 Sobre</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Remédio Já!</strong> é uma plataforma desenvolvida para ajudar você a encontrar medicamentos disponíveis em centros médicos próximos.</p>
+                    <p>Nosso objetivo é facilitar o acesso à informação sobre disponibilidade de medicamentos, economizando seu tempo e ajudando na sua saúde.</p>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="contatoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📞 Contato</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Email:</strong> contato@remedioja.com.br</p>
+                    <p><strong>Telefone:</strong> (11) 11111-2222</p>
+                    <p><strong>Endereço:</strong> Rua do Eniac, 123 - Centro, Guarulhos - SP</p>
+                    <hr>
+                    <small class="text-muted">Horário: Seg a Sex das 8h às 18h.</small>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            let allMedicines = [];
+            const tableBody = $('#tabela-resultados-body');
+            const searchInput = $('#medicamento-search-input');
+            const searchButton = $('#button-addon2');
+            const refreshButton = $('#btn-atualizar');
+
+            // --- API URL (AJUSTE SE NECESSÁRIO) ---
+            const API_URL = 'http://localhost/MedicinesRequestApi/ApiMedServices/index.php?url=apiMed/medicamentos/';
+
+            function renderTable(medicines) {
+                tableBody.empty();
+                if (!medicines || medicines.length === 0) {
+                    tableBody.html(`<tr><td colspan="8" class="text-center p-4">Nenhum medicamento encontrado.</td></tr>`);
+                    return;
+                }
+
+                $.each(medicines, function(index, med) {
+                    const isAvail = (med.disponibilidade === 'Disponível' || med.disponibilidade == 1);
+                    const statusHtml = isAvail 
+                        ? '<div class="status-ok"><i class="bi bi-check-circle-fill"></i> Disponível</div>'
+                        : '<div class="status-no"><i class="bi bi-x-circle-fill"></i> Indisponível</div>';
+
+                    // Formatar modal availability badge
+                    const modalBadge = isAvail
+                        ? '<div class="alert alert-success m-0"><i class="bi bi-check-circle-fill"></i> Item disponível para retirada.</div>'
+                        : '<div class="alert alert-danger m-0"><i class="bi bi-x-circle-fill"></i> Item indisponível no momento.</div>';
+
+                    const row = `
+                        <tr>
+                            <td class="fw-bold text-primary">${med.medicamento_nome}</td>
+                            <td><span class="badge bg-light text-dark border">${med.tarja || '-'}</span></td>
+                            <td>${med.quantidade}</td>
+                            <td>${statusHtml}</td>
+                            <td>${med.centro_nome}</td>
+                            <td class="text-muted small">${med.endereco}</td>
+                            <td>${med.cidade_nome}</td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#detalhesMedicamentoModal"
+                                        data-bs-nome="${med.medicamento_nome}"
+                                        data-bs-tarja="${med.tarja || '-'}"
+                                        data-bs-endereco="${med.endereco}"
+                                        data-bs-centro-medico="${med.centro_nome}"
+                                        data-bs-cidade="${med.cidade_nome}"
+                                        data-bs-uf="${med.uf}"
+                                        data-bs-telefone="${med.telefone}"
+                                        data-bs-quantidade="${med.quantidade}"
+                                        data-bs-disp-html='${modalBadge}'>
+                                    Detalhes
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                    tableBody.append(row);
+                });
+            }
+
+            function fetchAllData() {
+                tableBody.html(`<tr><td colspan="8" class="text-center p-4">Atualizando lista...</td></tr>`);
+                $.ajax({
+                    url: API_URL, method: 'GET', dataType: 'text',
+                    success: function(raw) {
+                        try {
+                            const jsonStart = raw.indexOf('{');
+                            const data = JSON.parse(raw.substring(jsonStart));
+                            if (data.status && data.dados) {
+                                allMedicines = data.dados;
+                                renderTable(allMedicines);
+                            } else {
+                                tableBody.html(`<tr><td colspan="8" class="text-center">Vazio ou erro: ${data.mensagem}</td></tr>`);
+                            }
+                        } catch (e) {
+                            console.error(e);
+                            tableBody.html(`<tr><td colspan="8" class="text-center text-danger">Erro de dados.</td></tr>`);
+                        }
+                    },
+                    error: function() {
+                        tableBody.html(`<tr><td colspan="8" class="text-center text-danger">Erro de conexão.</td></tr>`);
+                    }
+                });
+            }
+
+            // Eventos de Busca
+            searchButton.on('click', function() {
+                const term = searchInput.val().toLowerCase();
+                if (term === "") renderTable(allMedicines);
+                else renderTable(allMedicines.filter(m => m.medicamento_nome.toLowerCase().includes(term)));
+            });
+
+            searchInput.on('keypress', function(e) {
+                if (e.which === 13) searchButton.click();
+            });
+            
+            refreshButton.on('click', function(){
+                searchInput.val('');
+                fetchAllData();
+            });
+
+            // Preencher Modal
+            $('#detalhesMedicamentoModal').on('show.bs.modal', function (event) {
+                const btn = $(event.relatedTarget);
+                const m = $(this);
+                m.find('#modal-nome').text(btn.data('bsNome'));
+                m.find('#modal-tarja').text(btn.data('bsTarja'));
+                m.find('#modal-centro-medico').text(btn.data('bsCentroMedico'));
+                m.find('#modal-telefone').text(btn.data('bsTelefone'));
+                m.find('#modal-endereco').text(btn.data('bsEndereco'));
+                m.find('#modal-cidade').text(btn.data('bsCidade'));
+                m.find('#modal-uf').text(btn.data('bsUf'));
+                m.find('#modal-quantidade').text(btn.data('bsQuantidade') + ' unidades');
+                m.find('#modal-disponibilidade').html(btn.data('bsDispHtml'));
+            });
+
+            fetchAllData();
+        });
+    </script>
+</body>
+</html>
